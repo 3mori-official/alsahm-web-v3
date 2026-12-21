@@ -1,0 +1,310 @@
+/* ==========================================================================
+   السهم سوفت — طبقة صفحات المحتوى (site.css)
+   تُحمَّل بعد theme.css و pages.css على كل صفحات الموقع ما عدا الرئيسية.
+   الهدف: إيقاع أقسام واحد، ومقياس خط واحد، ولغة كروت وأزرار وحالات واحدة،
+   حتى تبدو الصفحات كلها من نفس الموقع الذي تبدأ به الرئيسية.
+   لا تعيد تعريف الهوية: نفس التوكنز ونفس الألوان ونفس الخط.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) المقياس
+   -------------------------------------------------------------------------- */
+:root{
+  --sec-y:clamp(46px,5.2vw,82px);          /* المسافة الرأسية لقسم */
+  --sec-y-tight:clamp(30px,3.6vw,50px);
+  --fs-h1:clamp(1.95rem,1.15rem+2.45vw,3rem);
+  --fs-h2:clamp(1.5rem,1.05rem+1.5vw,2.2rem);
+  --fs-h3:1.0625rem;
+  --fs-body:1rem;
+  --fs-small:.9063rem;
+  --fs-tiny:.8125rem;
+  --card-r:18px;
+  --card-p:22px;
+  --gap:18px;
+}
+
+/* مقياس خط بديل للـ utilities القديمة، حتى لا يبقى في الصفحة أربع مقاسات */
+.fs-body{font-size:var(--fs-body);line-height:1.9;color:var(--body)}
+.fs-small{font-size:var(--fs-small);line-height:1.85;color:var(--body)}
+.fs-tiny{font-size:var(--fs-tiny);line-height:1.7;color:var(--muted)}
+.fs-h3{font-size:var(--fs-h3);font-weight:700;line-height:1.5;color:var(--ink)}
+
+/* --------------------------------------------------------------------------
+   2) هيكل الصفحة: إيقاع أقسام واحد
+   -------------------------------------------------------------------------- */
+main{position:relative}
+main > section{padding-block:var(--sec-y)}
+main > section.phe,
+main > section.hero-soft{padding-block:clamp(24px,3.2vw,44px) clamp(30px,4vw,58px)}
+main > section.psec--tight,
+main > section.pg-sec--tight{padding-block:var(--sec-y-tight)}
+main > section.psec--soft{background:var(--soft);border-block:1px solid var(--line-2)}
+main > section.psec--tint{background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+main > section.psec--dark{background:linear-gradient(135deg,var(--ink) 0%,#3A1070 58%,#4B0FA8 100%);color:#fff}
+main > section.psec--dark h2,main > section.psec--dark h3{color:#fff}
+main > section.psec--dark p{color:rgba(255,255,255,.84)}
+main > section.bg-surface{background:var(--soft)}
+
+/* فاصل خفيف بين قسمين متتاليين بنفس الخلفية */
+main > section + section{border-top:0}
+
+/* --------------------------------------------------------------------------
+   3) العناوين والنصوص
+   -------------------------------------------------------------------------- */
+.phe__h1,main h1{
+  font-size:var(--fs-h1);font-weight:900;line-height:1.22;letter-spacing:-.02em;color:var(--ink);margin:0;
+}
+.pg-h2,.h-section,main h2{
+  font-size:var(--fs-h2);font-weight:700;line-height:1.32;letter-spacing:-.015em;color:var(--ink);margin:0;
+}
+.pg-h3,main h3{font-size:var(--fs-h3);font-weight:700;line-height:1.5;color:var(--ink)}
+.pg-lead,.phe__lede{font-size:1.03rem;line-height:1.92;color:var(--body);margin:12px 0 0}
+.pg-p{font-size:var(--fs-body);line-height:1.95;color:var(--body)}
+.pg-small{font-size:var(--fs-small);line-height:1.8;color:var(--muted)}
+
+/* رأس قسم: عنوان + سطر توضيحي، بنفس المسافة في كل صفحة */
+.phead{max-width:74ch;margin-bottom:26px}
+.phead--center{margin-inline:auto;text-align:center}
+.phead .eyebrow{margin-bottom:14px}
+.phead .pg-lead,.phead p{margin-top:10px}
+
+/* --------------------------------------------------------------------------
+   4) البطاقات
+   -------------------------------------------------------------------------- */
+.pg-card,.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--card-r);
+  box-shadow:var(--sh-1);padding:var(--card-p);
+}
+.pg-card{transition:border-color var(--t) var(--ease),box-shadow var(--t) var(--ease),transform var(--t) var(--ease)}
+.pg-card--soft{background:var(--soft);border-color:var(--line-2);box-shadow:none}
+a.pg-card:hover,a.card:hover{
+  border-color:var(--brand-soft);box-shadow:var(--sh-3);transform:translateY(-3px);
+}
+a.pg-card:focus-visible,a.card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.pg-card__t{font-size:var(--fs-h3);font-weight:700;line-height:1.5;color:var(--ink);margin:0 0 8px;gap:9px}
+.pg-card__t svg{color:var(--brand);width:18px;height:18px}
+.pg-card p{font-size:var(--fs-small);line-height:1.9;color:var(--body);margin:0}
+.pg-card p + p{margin-top:8px}
+/* علامة صغيرة قبل عنوان البطاقة، بدل أيقونات مخترعة */
+.pcard-dot .pg-card__t:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none;display:inline-block;
+}
+
+/* شرائح أفقية: "مين بيستخدمه" وأمثالها */
+.pstrip{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:var(--card-r);
+  padding:26px 28px;box-shadow:var(--sh-1);
+}
+.pstrip__t{font-size:1.15rem;font-weight:700;color:var(--ink);margin:0}
+.pstrip p{font-size:var(--fs-small);line-height:1.85;color:var(--body);margin:6px 0 0;max-width:62ch}
+.pstrip__btns{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:640px){.pstrip{padding:20px}.pstrip__btns{width:100%}.pstrip__btns .btn{flex:1 1 auto}}
+
+/* --------------------------------------------------------------------------
+   5) الشبكات
+   -------------------------------------------------------------------------- */
+.pg-grid{gap:24px}
+.pg-cards{gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(258px,1fr));align-items:stretch}
+.pg-grid--sidebar{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:32px}
+
+/* --------------------------------------------------------------------------
+   6) القوائم
+   -------------------------------------------------------------------------- */
+.pg-list{gap:10px;margin-top:14px}
+.pg-list li{font-size:var(--fs-small);line-height:1.9}
+.pg-list--check li{padding-inline-start:26px}
+.pg-list--check li:before{font-size:15px}
+
+/* --------------------------------------------------------------------------
+   7) المسار والأزرار والشرائح
+   -------------------------------------------------------------------------- */
+.pg-crumb{font-size:var(--fs-tiny);gap:7px}
+.pg-crumb a{transition:color var(--t-fast)}
+.btn{font-weight:700}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.chip{height:32px;font-size:12.5px}
+
+/* --------------------------------------------------------------------------
+   8) الهيرو الموحّد لصفحات المحتوى
+   -------------------------------------------------------------------------- */
+.phe,.hero-soft{
+  background:
+    radial-gradient(70% 90% at 88% -12%,rgba(127,3,252,.10) 0%,rgba(127,3,252,0) 62%),
+    radial-gradient(58% 78% at 8% 0%,rgba(36,232,230,.14) 0%,rgba(36,232,230,0) 58%),
+    linear-gradient(180deg,#FCFBFF 0%,#F6F2FF 58%,#FFFFFF 100%);
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line-2);
+}
+.phe__grid{
+  display:grid;gap:clamp(24px,3vw,40px);
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  align-items:start;margin-top:18px;
+}
+.phe__main{min-width:0}
+.phe__h1{margin-top:14px;max-width:24ch}
+.phe__lede{max-width:60ch;margin-top:14px}
+.phe__ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.phe__card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:22px 24px;box-shadow:var(--sh-2);
+}
+.phe__card-t{
+  display:flex;align-items:center;gap:8px;margin:0 0 12px;
+  font-size:var(--fs-tiny);font-weight:700;letter-spacing:.01em;color:var(--brand-2);
+}
+.phe__card-t:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+.phe__card .pg-list{margin-top:0}
+.phe__chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.phe__chips li{
+  display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r-pill);
+  background:var(--brand-tint);border:1px solid var(--brand-soft);
+  color:var(--ink-2);font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;
+}
+.phe__link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:var(--fs-small);font-weight:700;color:var(--brand-2)}
+.phe__link:hover{color:var(--brand)}
+@media (max-width:1024px){
+  .phe__grid{grid-template-columns:minmax(0,1fr)}
+  .phe__h1,.phe__lede{max-width:none}
+}
+
+/* --------------------------------------------------------------------------
+   9) الأكورديون
+   -------------------------------------------------------------------------- */
+.acc-item{border-radius:14px}
+.acc-trigger{padding:17px 20px;font-size:1rem;line-height:1.6;gap:16px}
+.acc-body p{font-size:var(--fs-small);line-height:1.95}
+.acc-item[data-open="true"]{border-color:var(--brand-soft);box-shadow:var(--sh-2)}
+.acc-item + .acc-item{margin-top:0}
+
+/* --------------------------------------------------------------------------
+   10) الجداول
+   -------------------------------------------------------------------------- */
+.pg-tablewrap{border-radius:var(--card-r)}
+.tbl th,.tbl td{padding:14px 16px;font-size:var(--fs-small);line-height:1.7}
+.tbl thead th{font-size:var(--fs-tiny);letter-spacing:.01em}
+.tbl tbody tr:hover td{background:#FCFAFF}
+.tbl .num{font-weight:700;color:var(--ink)}
+
+/* --------------------------------------------------------------------------
+   11) الخطوات، بيانات، تنبيهات، دعوة
+   -------------------------------------------------------------------------- */
+.pg-step{padding:22px;border-radius:var(--card-r);box-shadow:var(--sh-1)}
+.pg-step b{font-size:var(--fs-h3);margin-bottom:6px}
+.pg-step span{font-size:var(--fs-small);line-height:1.85}
+.pg-step:before{width:30px;height:30px;margin-bottom:12px}
+.pg-kv{border-radius:var(--card-r)}
+.pg-kv__row{padding:14px 18px;font-size:var(--fs-small)}
+.pg-note{padding:16px 18px;font-size:var(--fs-small);line-height:1.9}
+.pg-cta{padding:clamp(24px,3.4vw,44px);border-radius:24px}
+.pg-cta h2{font-size:clamp(1.3rem,1rem+1.1vw,1.8rem)}
+.pg-cta p{font-size:var(--fs-small);line-height:1.9;max-width:64ch}
+.pg-cta__btns{gap:12px;margin-top:20px}
+.pg-toc a{padding:14px 16px;border-radius:14px;font-size:var(--fs-small);transition:border-color var(--t),background-color var(--t),transform var(--t)}
+.pg-toc a:hover{transform:translateY(-2px)}
+.pg-sector{padding:20px;border-radius:var(--card-r);box-shadow:var(--sh-1)}
+.pg-sector b{font-size:var(--fs-h3)}
+.pg-sector span{font-size:var(--fs-small);line-height:1.85}
+
+/* --------------------------------------------------------------------------
+   12) النماذج
+   -------------------------------------------------------------------------- */
+.field{height:50px;font-size:15px}
+.label{font-size:var(--fs-tiny)}
+.pg-form{gap:16px}
+.pg-form__status{font-size:var(--fs-small)}
+
+/* --------------------------------------------------------------------------
+   13) الفوتر: مسافة موحّدة بعد آخر قسم
+   -------------------------------------------------------------------------- */
+.site-footer{margin-top:0}
+main > section:last-child{padding-bottom:var(--sec-y)}
+
+/* --------------------------------------------------------------------------
+   14) الاستجابة
+   -------------------------------------------------------------------------- */
+@media (max-width:1024px){
+  .pg-grid--sidebar{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+  main > section{padding-block:clamp(34px,7vw,52px)}
+  .pg-h2,.h-section,main h2{font-size:1.45rem}
+  .phe__h1,main h1{font-size:clamp(1.7rem,6.4vw,2.2rem)}
+  .pg-lead,.phe__lede{font-size:.98rem}
+  .phead{margin-bottom:20px}
+  .pstrip{padding:20px}
+  .pg-card,.card{padding:18px}
+}
+@media (max-width:480px){
+  .pg-cards{grid-template-columns:minmax(0,1fr)}
+}
+
+/* --------------------------------------------------------------------------
+   15) تفاصيل صفحات المحتوى
+   -------------------------------------------------------------------------- */
+/* كروت الشبكة بنفس الطول */
+.pg-cards > *,.pg-grid--2 > *,.pg-grid--3 > *{height:100%}
+
+/* نص المقال: مقياس قراءة مريح */
+.prose p,.prose li{max-width:72ch}
+.prose h2:first-child,.prose h3:first-child{margin-top:0}
+.prose .pg-h3{margin-top:26px}
+.prose .pg-note{margin-top:22px;max-width:72ch}
+
+/* مجموعات الأسئلة */
+.faq-grp{
+  margin:44px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-size:1.15rem;font-weight:700;line-height:1.5;color:var(--ink);
+}
+.faq-grp:first-child{margin-top:0}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.faq-list .acc-item{border-radius:14px}
+.faq-list .acc-trigger{padding:15px 18px}
+.faq-list .acc-item:hover{border-color:var(--brand-soft)}
+
+/* شرائح بيانات صغيرة داخل الأقسام */
+.pstat{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pstat b{font-size:1.15rem;color:var(--ink);line-height:1.4}
+.pstat span{font-size:var(--fs-tiny);color:var(--muted)}
+
+/* --------------------------------------------------------------------------
+   16) شبكات ثلاثية وترقيم القطاعات
+   -------------------------------------------------------------------------- */
+.pg-cards--3{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:sector}
+.pg-cards--3 .pg-sector{counter-increment:sector;gap:4px}
+.pg-cards--3 .pg-sector:before{
+  content:counter(sector,decimal-leading-zero);
+  font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--brand-2);
+  margin-bottom:4px;
+}
+@media (max-width:1024px){.pg-cards--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pg-cards--3{grid-template-columns:minmax(0,1fr)}}
+
+/* --------------------------------------------------------------------------
+   17) صفحة الأسئلة الشائعة: عمود واحد مريح + شريط سؤال في النهاية
+   -------------------------------------------------------------------------- */
+.faq-wrap{max-width:1000px;margin-inline:auto}
+.faq-cta{margin-top:48px}
+.faq-cta .pstrip__t{font-size:1.05rem}
+.pg-grid > .acc-item,.pg-grid--2 > .acc-item{align-self:start}
+.faq-list .acc-item{align-self:stretch;width:100%}
+
+/* --------------------------------------------------------------------------
+   18) الصفحات القانونية: وثيقة مقروءة بأقسام مفصولة
+   -------------------------------------------------------------------------- */
+.legal{max-width:840px;margin-inline:auto;text-align:start}
+.legal > div{padding-block:22px;border-top:1px solid var(--line-2)}
+.legal > div:first-child{border-top:0;padding-top:0}
+.legal > div:last-child{padding-bottom:0}
+.legal h2{font-size:1.0625rem;font-weight:700;line-height:1.5;color:var(--ink);margin:0}
+.legal p{font-size:.95rem;line-height:1.95;color:var(--body);margin:8px 0 0;max-width:74ch}
+.legal a{color:var(--brand-2);font-weight:600}
+.legal a:hover{text-decoration:underline}
+
+/* عنوان مجموعة داخل صفحة فهرس (مركز المساعدة) */
+.grp-h{margin:44px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.grp-h:first-child{margin-top:0}
+
+/* تفاصيل صغيرة */
+.pg-sector:before{align-self:flex-start}
+.faq-list .acc-item:hover{background:#FCFAFF}

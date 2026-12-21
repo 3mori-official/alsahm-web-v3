@@ -1,0 +1,134 @@
+/* ==========================================================================
+   السهم سوفت — طبقة صفحات المحتوى الجديدة (pages.css)
+   تُحمَّل بعد theme.css. لا تعيد تعريف أي مكوّن قائم، وتستخدم نفس التوكنز
+   (نفس الألوان والخط وأنصاف الأقطار) حتى تبدو الصفحات الجديدة من نفس الموقع.
+   ========================================================================== */
+
+/* --- مسار التنقل --------------------------------------------------------- */
+.pg-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.pg-crumb a{color:var(--muted)}
+.pg-crumb a:hover{color:var(--brand)}
+.pg-crumb span[aria-current]{color:var(--ink);font-weight:700}
+.pg-crumb__sep{color:var(--line);font-size:10px}
+
+/* --- أقسام --------------------------------------------------------------- */
+.pg-sec{padding:44px 0}
+.pg-sec--tint{background:var(--soft);border-block:1px solid var(--line)}
+.pg-sec--tight{padding:30px 0}
+@media (max-width:768px){.pg-sec{padding:32px 0}.pg-sec--tight{padding:22px 0}}
+
+.pg-h2{font-size:clamp(1.3rem,.95rem+1.1vw,1.85rem);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin:0}
+.pg-h3{font-size:1.06rem;font-weight:700;line-height:1.5;color:var(--ink);margin:0}
+.pg-lead{font-size:1rem;line-height:1.95;color:var(--body);margin:10px 0 0}
+.pg-p{font-size:15px;line-height:1.95;color:var(--body);margin:0 0 14px}
+.pg-p:last-child{margin-bottom:0}
+.pg-small{font-size:13px;line-height:1.8;color:var(--muted)}
+
+/* --- شبكات --------------------------------------------------------------- */
+.pg-grid{display:grid;gap:20px}
+.pg-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-grid--sidebar{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+.pg-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+@media (max-width:1024px){
+  .pg-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pg-grid--sidebar{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+  .pg-grid--2,.pg-grid--3{grid-template-columns:minmax(0,1fr)}
+}
+
+/* --- كروت ---------------------------------------------------------------- */
+.pg-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:20px;box-shadow:var(--sh-1)}
+.pg-card--soft{background:var(--soft);border-color:var(--line-2);box-shadow:none}
+.pg-card__t{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700;color:var(--ink);margin:0 0 8px;line-height:1.5}
+.pg-card__t svg{width:18px;height:18px;flex:none;color:var(--brand)}
+.pg-card p{font-size:14px;line-height:1.9;color:var(--body);margin:0}
+
+/* --- قوائم --------------------------------------------------------------- */
+.pg-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.pg-list li{position:relative;padding-inline-start:24px;font-size:14.5px;line-height:1.85;color:var(--body)}
+.pg-list li:before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--brand);opacity:.9}
+.pg-list--check li:before{content:"✓";top:0;width:auto;height:auto;background:none;color:var(--brand);font-weight:700;font-size:14px}
+
+/* --- تنبيه / ملاحظة ------------------------------------------------------ */
+.pg-note{border:1px solid var(--brand-soft);background:var(--brand-tint);border-radius:var(--r-lg);padding:14px 16px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.pg-note b{color:var(--ink)}
+.pg-note--plain{background:var(--soft);border-color:var(--line);color:var(--body)}
+
+/* --- جدول ---------------------------------------------------------------- */
+.pg-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-xl);background:#fff;-webkit-overflow-scrolling:touch}
+.pg-tablewrap .tbl{min-width:640px}
+.tbl--compact th,.tbl--compact td{padding:11px 13px}
+.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .yes{color:var(--brand-2);font-weight:700}
+.tbl .no{color:var(--muted)}
+.tbl caption{caption-side:top;text-align:start;padding:14px 16px 6px;font-size:13px;color:var(--muted)}
+
+/* --- خطوات --------------------------------------------------------------- */
+.pg-steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:pgstep}
+.pg-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:18px 18px 18px 18px;counter-increment:pgstep}
+.pg-step:before{content:counter(pgstep);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--brand-tint);color:var(--brand-2);font-weight:700;font-size:13px;margin-bottom:10px}
+.pg-step b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.pg-step span{font-size:13.5px;line-height:1.8;color:var(--body)}
+
+/* --- صفوف بيانات --------------------------------------------------------- */
+.pg-kv{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;background:#fff}
+.pg-kv__row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:14px;line-height:1.8}
+.pg-kv__row:last-child{border-bottom:0}
+.pg-kv__k{color:var(--muted);font-weight:700}
+.pg-kv__v{color:var(--ink)}
+@media (max-width:640px){.pg-kv__row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* --- علامة موضع مؤقت ----------------------------------------------------- */
+.pg-ph{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--brand);background:var(--brand-tint);color:var(--brand-2);border-radius:var(--r-xs);padding:1px 8px;font-size:12.5px;font-weight:700;line-height:1.8;white-space:nowrap}
+.pg-ph--block{display:block;white-space:normal;padding:8px 12px;margin:8px 0}
+
+/* --- شريط دعوة ----------------------------------------------------------- */
+.pg-cta{position:relative;overflow:hidden;border-radius:var(--r-2xl);background:linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 55%,#3A1B6B 100%);color:#fff;padding:28px}
+.pg-cta:before{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(127,3,252,.55),transparent 70%)}
+.pg-cta h2,.pg-cta h3{position:relative;color:#fff;margin:0;font-size:clamp(1.2rem,.9rem+1vw,1.6rem);line-height:1.4}
+.pg-cta p{position:relative;margin:8px 0 0;font-size:14px;line-height:1.9;color:rgba(255,255,255,.82);max-width:60ch}
+.pg-cta__btns{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* --- بطاقة قطاع ---------------------------------------------------------- */
+.pg-sector{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:18px;transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),border-color var(--t) var(--ease)}
+.pg-sector:hover{transform:translateY(-3px);border-color:var(--brand-soft);box-shadow:var(--sh-3)}
+.pg-sector b{font-size:15px;color:var(--ink);line-height:1.5}
+.pg-sector span{font-size:13.5px;line-height:1.8;color:var(--body)}
+.pg-sector i{font-style:normal;font-size:13px;font-weight:700;color:var(--brand-2);margin-top:6px}
+
+/* --- فهرس مقالات المساعدة ----------------------------------------------- */
+.pg-toc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pg-toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.7}
+.pg-toc a:hover{border-color:var(--brand-soft);background:var(--brand-tint);color:var(--brand-2)}
+.pg-toc a small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.6}
+
+/* --- نموذج الطلب --------------------------------------------------------- */
+.pg-form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-form .full{grid-column:1/-1}
+@media (max-width:640px){.pg-form{grid-template-columns:minmax(0,1fr)}}
+.pg-form__status{font-size:13.5px;line-height:1.8;margin:0}
+.pg-form__status--err{color:#B42318;font-weight:700}
+.pg-form__status--ok{color:var(--brand-2);font-weight:700}
+.pg-confirm{border:1px solid var(--brand-soft);background:var(--brand-tint);border-radius:var(--r-xl);padding:20px}
+.pg-confirm h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.pg-confirm dl{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:6px 14px;margin:12px 0 0;font-size:13.5px;line-height:1.8}
+.pg-confirm dt{color:var(--muted);font-weight:700}
+.pg-confirm dd{margin:0;color:var(--ink);word-break:break-word}
+.pg-confirm__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media (max-width:640px){.pg-confirm dl{grid-template-columns:minmax(0,1fr)}}
+
+/* --- شعارات الشركاء ------------------------------------------------------ */
+.partner-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
+.partner-chip{display:inline-flex;align-items:center;justify-content:center;height:52px;min-width:96px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh-1)}
+.partner-chip img{height:24px;width:auto;max-width:100%;display:block}
+@media (max-width:480px){
+  .partner-chip{height:46px;min-width:82px;padding:0 10px}
+  .partner-chip img{height:20px}
+}
+
+/* --- حالة 404 ------------------------------------------------------------ */
+.pg-404{display:grid;place-items:center;text-align:center;padding:64px 0 72px}
+.pg-404__code{font-size:clamp(4rem,3rem+6vw,7rem);font-weight:900;line-height:1;letter-spacing:-.04em;background:linear-gradient(135deg,var(--brand),var(--cyan-ink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-404__links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}

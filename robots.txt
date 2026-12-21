@@ -1,0 +1,6 @@
+# robots.txt — alsahmsoft.com
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://alsahmsoft.com/sitemap.xml
